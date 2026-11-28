@@ -1,0 +1,9 @@
+.env
+awaaz/data/
+awaaz/.env
+awaaz/frontend/node_modules/
+awaaz/frontend/dist/
+awaaz/backend/test.db
+__pycache__/
+.pytest_cache/
+*.py[cod]

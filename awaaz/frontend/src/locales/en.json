@@ -1,0 +1,244 @@
+{
+  "skip": "Skip to main content",
+  "tagline": "FROM VOICE TO VERIFIED ACTION",
+  "loginTitle": "Your voice deserves a visible next step.",
+  "loginBody": "Report a local concern, follow the team responsible, and confirm whether the fix worked.",
+  "login": "Sign in",
+  "register": "Create a resident account",
+  "username": "Username",
+  "password": "Password",
+  "name": "Your name",
+  "language": "Language",
+  "preferredLanguage": "Preferred language",
+  "signOut": "Sign out",
+  "demo": "SIMULATED DEMO DATA — fictional accounts and example cases only.",
+  "demoPass": "Password for all demo accounts:",
+  "citizen": "Resident",
+  "field_officer": "Field officer",
+  "supervisor": "Supervisor",
+  "district_admin": "District administrator",
+  "home": "My complaints",
+  "operations": "Operations",
+  "newComplaint": "Report a concern",
+  "title": "Short issue summary",
+  "description": "What happened? (optional)",
+  "transcript": "Voice transcript or extra details",
+  "record": "Record audio",
+  "dictate": "Dictate with this browser",
+  "stop": "Stop",
+  "speechUnavailable": "Speech recognition is not available for this language here. Type or record instead.",
+  "speechProvider": "Optional browser speech recognition may send audio to the browser provider. Review and edit the transcript before sending.",
+  "recording": "Recording…",
+  "micError": "Microphone unavailable. Check permission or type your message.",
+  "speak": "Listen to instructions",
+  "category": "Issue category",
+  "subcategory": "Issue type",
+  "priority": "Urgency",
+  "low": "Can wait",
+  "normal": "Needs attention",
+  "high": "Urgent / safety risk",
+  "location": "Landmark / address",
+  "locality": "Locality",
+  "village": "Village",
+  "ward": "Ward",
+  "panchayat": "Panchayat",
+  "municipality": "Municipality",
+  "district": "District",
+  "state": "State",
+  "postal": "Postal code",
+  "gps": "Use my location (optional)",
+  "gpsNote": "Location is requested only after you press this button. Check and edit the landmark; coordinates are never guessed.",
+  "affectedCount": "People affected (if known)",
+  "safety": "Safety concerns",
+  "safetyHazard": "Immediate hazard",
+  "safetyPeople": "People at risk",
+  "photos": "Add photos",
+  "photoHelp": "JPEG, PNG or WebP · up to 5 photos · 12 MB each",
+  "review": "Review details before sending",
+  "confirmReview": "I checked these details and want to submit.",
+  "submit": "Submit complaint",
+  "submitting": "Submitting…",
+  "reference": "Reference",
+  "queued": "Saved on this device — server receipt is not confirmed",
+  "retry": "Retry submission",
+  "deleteDraft": "Delete local draft",
+  "outbox": "Unsent drafts",
+  "submitted": "Submitted to AWAAZ",
+  "uploading": "Uploading evidence",
+  "uploadError": "The complaint was received, but some photos did not upload. Retry them from this complaint.",
+  "online": "Online",
+  "offline": "Offline",
+  "open": "Open",
+  "status_submitted": "Submitted",
+  "status_routing_review": "Authority review",
+  "status_assigned": "Assigned",
+  "status_acknowledged": "Acknowledged",
+  "status_inspection_pending": "Inspection pending",
+  "status_inspected": "Inspected",
+  "status_planned": "Work planned",
+  "status_in_progress": "In progress",
+  "status_resource_wait": "Waiting for resources",
+  "status_delayed": "Delayed",
+  "status_completion_review": "Completion review",
+  "status_awaiting_citizen": "Your confirmation needed",
+  "status_disputed": "Resolution disputed",
+  "status_verified": "Resident verified",
+  "status_closed": "Closed",
+  "timeline": "Timeline",
+  "evidence": "Evidence",
+  "descriptionLabel": "Description",
+  "noDetails": "No extra details added.",
+  "acknowledge": "Acknowledge assignment",
+  "inspection": "Record inspection",
+  "inspectionNotes": "Findings (editable before saving)",
+  "inspectionPhotos": "Inspection photos",
+  "startWork": "Start / resume work",
+  "progress": "Add progress update",
+  "delay": "Record delay",
+  "delayReason": "Delay reason",
+  "nextAction": "Next action",
+  "resourceRequest": "Request resources",
+  "workPlan": "Create work plan",
+  "planType": "Work type",
+  "materials": "Materials",
+  "team": "Team",
+  "expectedEnd": "Expected completion",
+  "noAllocation": "A plan is not resource allocation. Resources require separate authorized approval.",
+  "completion": "Submit completion for resident verification",
+  "completionDescription": "What was done?",
+  "remainingIssues": "Anything still outstanding?",
+  "completionPhotos": "Completion photos (required)",
+  "confirmFix": "Confirm the issue is fixed",
+  "disputeFix": "It still needs work",
+  "disputeText": "What still needs attention?",
+  "routingReview": "A staff member must confirm which authority is responsible. This is not an official government-system handoff.",
+  "assign": "Assign field officer",
+  "officer": "Officer",
+  "assignmentReason": "Reason for assignment / reassignment",
+  "routeDepartment": "Confirm responsible department",
+  "routeReason": "Reason for routing decision",
+  "operationsScope": "Operations scope",
+  "openCases": "Open cases",
+  "overdue": "Overdue",
+  "avgResolution": "Average resolution (hours)",
+  "downloadCsv": "Download actual-data CSV",
+  "empty": "No complaints yet.",
+  "error": "Something went wrong. Please try again.",
+  "loading": "Loading…",
+  "close": "Close",
+  "noAudio": "Audio is not transcribed automatically. Use editable text or optional browser dictation; no audio file is uploaded in this demo.",
+  "sources": "Schemes and local offices",
+  "schemeNotice": "Official-source links only; not an eligibility decision, approval, or benefit guarantee.",
+  "privacy": "Demo data only. Review privacy, retention, consent, and local data-protection requirements before production use.",
+  "simulated": "SIMULATED",
+  "attention": "This fictional sample is for demonstration only; it is not an official record."
+  ,"saved": "Saved successfully."
+  ,"adminConfig": "Local setup and routing rules"
+  ,"adminConfigNote": "Rules are entered by authorized district staff and apply only to the listed jurisdiction, category, subcategory and locality. A missing or low-confidence match stays in human review."
+  ,"addCategory": "Add category"
+  ,"categorySlug": "Unique category key (lowercase)"
+  ,"categoryParent": "Parent category"
+  ,"rootCategory": "Top-level category"
+  ,"addDepartment": "Add department"
+  ,"department": "Responsible department"
+  ,"addJurisdiction": "Add jurisdiction"
+  ,"jurisdiction": "Jurisdiction"
+  ,"authority": "Local authority"
+  ,"addRoutingRule": "Add responsibility rule"
+  ,"allSubcategories": "All subcategories"
+  ,"assetOwner": "Asset owner"
+  ,"userProvidedGps": "GPS coordinates (provided by user)"
+  ,"affected": "affected"
+  ,"english": "English"
+  ,"hindi": "Hindi"
+  ,"telugu": "Telugu"
+  ,"suggestedDepartment": "Suggested department (not assigned)"
+  ,"heuristicSuggestion": "Keyword-based category suggestion"
+  ,"heuristicLimits": "A simple keyword match only; it is not AI, a verified classification, or a measure of accuracy."
+  ,"keywordMatches": "keyword matches"
+  ,"useSuggestion": "Use suggestion"
+  ,"missingInfo": "Still needed"
+  ,"none": "No required details missing"
+  ,"nextStepNote": "Add the missing summary or location before review. Optional fields can stay blank."
+  ,"ruleConfidence": "Configured rule confidence (0–1)"
+  ,"languageSaveFailed": "Language preference could not be saved to the server."
+  ,"evidenceUnavailable": "Evidence is currently unavailable."
+  ,"closeCase": "Close verified case"
+  ,"closedByDistrict": "District administration closed this resident-verified case."
+  ,"reviewReason": "Review reason"
+  ,"approvePlan": "Approve plan"
+  ,"forwardPlan": "Forward to district"
+  ,"rejectPlan": "Return plan"
+  ,"plan_pending": "Awaiting review"
+  ,"plan_approved": "Approved"
+  ,"plan_forwarded": "Forwarded to district"
+  ,"plan_rejected": "Returned for changes"
+  ,"priority_low": "Can wait"
+  ,"priority_normal": "Needs attention"
+  ,"priority_high": "Urgent / safety risk"
+  ,"reason_materials": "Materials"
+  ,"reason_weather": "Weather"
+  ,"reason_access": "Access"
+  ,"reason_staffing": "Staffing"
+  ,"reason_other": "Other"
+  ,"issueClusters": "Open locality/category clusters"
+  ,"resolutionPerformance": "Average resolution by department"
+  ,"escalationReview": "Resident escalation requests"
+  ,"noEscalations": "No open escalation requests."
+  ,"markReviewed": "Record district review"
+  ,"dismiss": "Decline request"
+  ,"addOffice": "Add local office record"
+  ,"officeName": "Office name"
+  ,"publicPhone": "Public phone (optional)"
+  ,"sourceUrl": "Source URL (optional)"
+  ,"unverifiedSource": "Staff-entered directory record; not independently verified."
+  ,"sourceVerified": "Source reviewed by authorized staff"
+  ,"notifications": "Notifications"
+  ,"noNotifications": "No notifications yet."
+  ,"notification_assignment": "A field officer was assigned to your report."
+  ,"notification_status": "Your report status changed."
+  ,"notification_routing_review": "Your report needs a staff routing decision."
+  ,"notification_routing": "Your report routing was updated."
+  ,"notification_completion": "The service team submitted completion."
+  ,"notification_verified": "Your resolution confirmation was recorded."
+  ,"notification_dispute": "A resident disputed the proposed resolution."
+  ,"notification_escalation": "A resident requested district-level review."
+  ,"notification_escalation_review": "District review was recorded."
+  ,"notification_work_plan_forwarded": "A work plan was forwarded for district review."
+  ,"notification_inspection": "Inspection findings were added."
+  ,"notification_progress": "Work progress was updated."
+  ,"notification_delay": "A work delay was recorded."
+  ,"notification_resource_request": "The team requested additional resources."
+  ,"notificationUpdate": "There is an update on a complaint."
+  ,"event_created": "Report submitted"
+  ,"event_assignment": "Officer assignment"
+  ,"event_status": "Status updated"
+  ,"event_evidence_added": "Evidence added"
+  ,"event_inspection": "Inspection recorded"
+  ,"event_progress": "Work progress"
+  ,"event_delay": "Delay recorded"
+  ,"event_resource_request": "Resource request"
+  ,"event_work_plan": "Work plan"
+  ,"event_work_plan_approved": "Work plan approved"
+  ,"event_work_plan_forwarded": "Work plan forwarded"
+  ,"event_work_plan_rejected": "Work plan returned"
+  ,"event_completion_submitted": "Completion submitted"
+  ,"event_citizen_verified": "Resident verified resolution"
+  ,"event_citizen_disputed": "Resident disputed resolution"
+  ,"event_routing_corrected": "Routing decision"
+  ,"event_escalation_requested": "District review requested"
+  ,"event_escalation_reviewed": "District escalation review"
+  ,"networkError": "Network is unavailable or the server receipt is unconfirmed. Keep this draft and retry."
+  ,"sessionError": "Your session expired or could not be authenticated. Sign in again."
+  ,"permissionError": "This account cannot perform that action."
+  ,"notFoundError": "This record is unavailable or you do not have access to it."
+  ,"conflictError": "The workflow changed or this action is no longer available. Refresh and review the current status."
+  ,"fileTooLargeError": "The selected file is too large or could not be accepted."
+  ,"invalidRequestError": "Some details were not accepted. Review the fields and try again."
+  ,"rateLimitError": "Too many sign-in attempts. Wait and try again."
+  ,"serviceError": "The service is temporarily unavailable. Your receipt may not be confirmed; retry safely."
+  ,"usernameValidation": "Use at least 3 characters for the username."
+  ,"passwordValidation": "Use at least 12 characters for the password."
+  ,"passwordRequired": "Enter your password."
+  ,"nameValidation": "Enter a name with at least 2 characters."
+}
