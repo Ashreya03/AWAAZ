@@ -13,6 +13,7 @@ from sqlalchemy import (
     ForeignKey,
     Index,
     Integer,
+    LargeBinary,
     JSON,
     String,
     Text,
@@ -204,6 +205,16 @@ class Evidence(BaseEntity):
     verification_status: Mapped[str] = mapped_column(String(24), default="unreviewed", nullable=False)
     sha256: Mapped[str] = mapped_column(String(64), nullable=False)
     complaint: Mapped[Complaint] = relationship(back_populates="evidence")
+
+
+class StoredImage(Base):
+    """Image bytes for AWAAZ_UPLOAD_BACKEND=db (serverless has no disk)."""
+    __tablename__ = "stored_images"
+    key: Mapped[str] = mapped_column(String(32), primary_key=True)
+    content: Mapped[bytes] = mapped_column(LargeBinary, nullable=False)
+    content_type: Mapped[str] = mapped_column(String(64), nullable=False)
+    size_bytes: Mapped[int] = mapped_column(Integer, nullable=False)
+    sha256: Mapped[str] = mapped_column(String(64), nullable=False)
 
 
 class WorkPlan(BaseEntity):
