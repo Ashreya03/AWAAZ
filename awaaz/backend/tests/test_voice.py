@@ -165,8 +165,11 @@ def test_offices_lookup():
         DEMO_OFFICIAL_NAMES["demo-field-drainage"],
     ]
     assert all("(fictional)" in item.name for item in result.officials)
-    assert [item.name for item in result.schemes] == ["Swachh Bharat Mission-Urban", "CPGRAMS"]
-    assert all(item.note == "Informational only, no eligibility advice" for item in result.schemes)
+    assert [item.name for item in result.schemes] == ["CPGRAMS", "Swachh Bharat Mission-Urban"]
+    assert all(
+        item.note == "Related schemes (informational). Informational only, no eligibility advice."
+        for item in result.schemes
+    )
     assert result.demo_data is True
     assert "phone" not in result.as_dict()
 

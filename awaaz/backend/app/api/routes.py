@@ -1375,13 +1375,19 @@ def notifications(
 
 
 @router.get("/schemes")
-def schemes(
-    db: Session = Depends(get_db),
-    _user: User = Depends(current_user),
-):
-    from app.models.entities import Scheme
+def schemes(_user: User = Depends(current_user)):
+    # One canonical, fictional informational list for every screen.
+    from app.services.offices import SCHEMES
 
-    return db.execute(select(Scheme).where(Scheme.active.is_(True)).order_by(Scheme.name)).scalars().all()
+    return [
+        {
+            "id": scheme.name.lower().replace(" ", "-"),
+            "name": scheme.name,
+            "description": scheme.note,
+            "source_url": None,
+        }
+        for scheme in SCHEMES
+    ]
 
 
 @router.get("/operations.csv")

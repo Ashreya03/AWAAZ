@@ -141,7 +141,10 @@ export function ReviewCard({
           <p>{office.office.name}</p>
           <p className="muted">{office.office.address} · {office.office.hours}</p>
           {office.officials.map((person) => <p key={`${person.role}-${person.name}`} className="muted">{person.role}: {person.name}</p>)}
-          {!!office.schemes.length && <p className="muted">{t("relatedSchemes")}: {office.schemes.map((scheme) => `${scheme.name} (${scheme.note || t("informationalOnly")})`).join(" · ")}</p>}
+          {!!office.schemes.length && <div className="muted">
+            <strong>{t("relatedSchemes")}</strong>
+            {office.schemes.map((scheme) => <p key={scheme.name}>{scheme.name} · {scheme.note || t("informationalOnly")}</p>)}
+          </div>}
         </>}
       </div>
       {edited.size > 0 && <p className="muted">{t("reviewCard")}: {edited.size}</p>}

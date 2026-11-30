@@ -40,12 +40,12 @@ CATEGORY_DEPARTMENT: dict[str, str] = {
 
 SCHEMES: tuple[SchemeInfo, ...] = (
     SchemeInfo(
-        name="Swachh Bharat Mission-Urban",
-        note="Informational only, no eligibility advice",
+        name="CPGRAMS",
+        note="Related schemes (informational). Informational only, no eligibility advice.",
     ),
     SchemeInfo(
-        name="CPGRAMS",
-        note="Informational only, no eligibility advice",
+        name="Swachh Bharat Mission-Urban",
+        note="Related schemes (informational). Informational only, no eligibility advice.",
     ),
 )
 

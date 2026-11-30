@@ -1062,13 +1062,8 @@ function ResourceLinks({ session }: { session: Session }) {
     queryKey: ["schemes"],
     queryFn: () => api<{ id: string; name: string; description: string; source_url: string | null }[]>("/schemes", session.token),
   });
-  const offices = useQuery({
-    queryKey: ["offices"],
-    queryFn: () => api<{ id: string; name: string; address: string; public_phone: string | null; source_url: string | null; verified_at: string | null }[]>("/offices", session.token),
-  });
-  return <section className="panel resources-panel"><div className="eyebrow">{t("sources")}</div><h2>{t("sources")}</h2><p className="muted">{t("schemeNotice")}</p>
-    {data?.map((item) => <div className="resource-row" key={item.id}><strong>{item.name}</strong><p>{item.description}</p>{item.source_url && <a href={item.source_url} target="_blank" rel="noreferrer">{item.source_url}</a>}</div>)}
-    {offices.data?.map((item) => <div className="resource-row" key={item.id}><strong>{item.name}</strong><p>{item.address || t("noDetails")}</p>{item.public_phone && <p>{t("publicPhone")}: {item.public_phone}</p>}<small>{item.verified_at ? t("sourceVerified") : t("unverifiedSource")}</small>{item.source_url && <p><a href={item.source_url} target="_blank" rel="noreferrer">{item.source_url}</a></p>}</div>)}
+  return <section className="panel resources-panel"><div className="eyebrow">{t("sources")}</div><h2>{t("sources")}</h2>
+    {data?.map((item) => <div className="resource-row" key={item.id}><strong>{item.name}</strong><p>{item.description}</p></div>)}
   </section>;
 }
 

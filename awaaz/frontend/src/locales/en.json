@@ -127,8 +127,8 @@
   "loading": "Loading…",
   "close": "Close",
   "noAudio": "Audio is not transcribed automatically. Use editable text or optional browser dictation; no audio file is uploaded in this demo.",
-  "sources": "Schemes and local offices",
-  "schemeNotice": "Official-source links only; not an eligibility decision, approval, or benefit guarantee.",
+  "sources": "Past records",
+  "schemeNotice": "Informational only, no eligibility advice.",
   "privacy": "Demo data only. Review privacy, retention, consent, and local data-protection requirements before production use.",
   "simulated": "SIMULATED",
   "attention": "This fictional sample is for demonstration only; it is not an official record."

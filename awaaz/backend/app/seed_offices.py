@@ -121,7 +121,7 @@ def seed_offices() -> None:
             db.add(
                 Scheme(
                     name=scheme.name,
-                    description=f"Related schemes (informational). {scheme.note}.",
+                    description=scheme.note,
                     source_url="",
                     verified_at=None,
                     demo_record=True,
