@@ -6,7 +6,7 @@ services:
     environment:
       POSTGRES_DB: awaaz
       POSTGRES_USER: awaaz
-      POSTGRES_PASSWORD: ${AWAAZ_DB_PASSWORD:?Copy awaaz/.env.example to awaaz/.env and set AWAAZ_DB_PASSWORD}
+      POSTGRES_PASSWORD: ${AWAAZ_DB_PASSWORD:-awaaz-local-only}
     volumes:
       - awaaz-postgres:/var/lib/postgresql/data
     networks:
@@ -26,11 +26,17 @@ services:
       context: ./backend
       dockerfile: Dockerfile
     environment:
-      AWAAZ_DATABASE_URL: postgresql+psycopg://awaaz:${AWAAZ_DB_PASSWORD:?Set AWAAZ_DB_PASSWORD in awaaz/.env}@db:5432/awaaz
-      AWAAZ_SECRET_KEY: ${AWAAZ_SECRET_KEY:?Set AWAAZ_SECRET_KEY in awaaz/.env}
+      AWAAZ_DATABASE_URL: postgresql+psycopg://awaaz:${AWAAZ_DB_PASSWORD:-awaaz-local-only}@db:5432/awaaz
+      AWAAZ_SECRET_KEY: ${AWAAZ_SECRET_KEY:-awaaz-demo-secret-key-change-me-2026}
       AWAAZ_UPLOAD_DIR: /data/uploads
-      AWAAZ_ALLOWED_ORIGINS: http://localhost:8080
+      AWAAZ_ALLOWED_ORIGINS: ${AWAAZ_ALLOWED_ORIGINS:-http://localhost:8080}
       AWAAZ_DEMO_SEED: ${AWAAZ_DEMO_SEED:-true}
+      AWAAZ_DEMO_MODE: ${AWAAZ_DEMO_MODE:-true}
+      AWAAZ_UPLOAD_BACKEND: ${AWAAZ_UPLOAD_BACKEND:-disk}
+      AWAAZ_OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      AWAAZ_OPENROUTER_MODEL: ${OPENROUTER_MODEL:-openai/gpt-4o-mini}
+      AWAAZ_DEMO_CENTER_LAT: ${DEMO_CENTER_LAT:-21.1458}
+      AWAAZ_DEMO_CENTER_LNG: ${DEMO_CENTER_LNG:-79.0882}
     volumes:
       - awaaz-uploads:/data/uploads
     networks:
@@ -57,22 +63,30 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
+      args:
+        VITE_DEMO_MODE: ${VITE_DEMO_MODE:-true}
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-}
     ports:
-      - "${AWAAZ_BIND_ADDRESS:-127.0.0.1}:${AWAAZ_PORT:-8080}:8080"
+      - "8080:80"
     networks:
       - awaaz-internal
+    sysctls:
+      - net.ipv4.ip_unprivileged_port_start=0
     depends_on:
       backend:
         condition: service_healthy
     healthcheck:
-      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8080/healthz"]
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:80/healthz"]
       interval: 10s
       timeout: 5s
       retries: 5
+      start_period: 10s
     restart: unless-stopped
     read_only: true
     tmpfs:
       - /tmp:size=16m,mode=1777
+      - /var/cache/nginx:size=16m,mode=1777
+      - /var/run:size=1m,mode=1777
     security_opt:
       - no-new-privileges:true
     cap_drop:
