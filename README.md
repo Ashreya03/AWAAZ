@@ -91,11 +91,11 @@ flowchart TD
 
 | Sign-in (demo accounts panel) | Speak screen with auto-filled review card |
 |:---:|:---:|
-| ![Sign-in](docs/screenshots/01-login.png) | ![Speak screen](docs/screenshots/02-speak-review.png) |
+| ![Sign-in](docs/screenshots/01-login.png) | ![Speak screen](https://github.com/user-attachments/assets/257547b9-791e-47e5-8b80-f0de3ef34d69) |
 
 | My reports (citizen) | Staff queue (supervisor) |
 |:---:|:---:|
-| ![My reports](docs/screenshots/03-my-reports.png) | ![Staff queue](docs/screenshots/04-staff-queue.png) |
+| ![My reports](https://github.com/user-attachments/assets/c3fa8168-8094-4aba-8a75-591a19d735bd)) | ![Staff queue](https://github.com/user-attachments/assets/6119faa4-da95-42da-926b-63dbcd783bda) |
 
 ---
 
