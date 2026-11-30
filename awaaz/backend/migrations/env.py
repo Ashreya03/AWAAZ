@@ -7,7 +7,8 @@ from app.core.config import settings
 from app.models import Base
 
 config = context.config
-config.set_main_option("sqlalchemy.url", settings.database_url)
+# ConfigParser treats '%' as interpolation; escape it so password-encoded URLs work.
+config.set_main_option("sqlalchemy.url", settings.database_url.replace("%", "%%"))
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
@@ -27,9 +28,14 @@ def run_migrations_offline() -> None:
 
 
 def run_migrations_online() -> None:
+    connect_args = (
+        {"prepare_threshold": None}
+        if "pooler.supabase.com" in settings.database_url else {}
+    )
     connectable = engine_from_config(
         config.get_section(config.config_ini_section, {}),
         prefix="sqlalchemy.",
+        connect_args=connect_args,
         poolclass=pool.NullPool,
     )
     with connectable.connect() as connection:
