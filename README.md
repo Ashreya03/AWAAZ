@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/awaaz-logo.svg" alt="AWAAZ logo" width="120" height="120">
+  <img src="docs/assets/logo.png" alt="AWAAZ logo" width="120" height="120">
 </p>
 
 <h1 align="center">AWAAZ</h1>

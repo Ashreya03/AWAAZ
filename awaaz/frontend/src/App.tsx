@@ -198,7 +198,7 @@ function Header({ session, onSignOut }: { session: Session | null; onSignOut: ()
   return (
     <header className="topbar">
       <Link to="/" className="brand" aria-label="AWAAZ home">
-        <span className="brand-mark" aria-hidden="true">आ</span>
+        <img src="/logo.png" alt="" className="brand-logo" aria-hidden="true" width="40" height="40" />
         <span><strong>AWAAZ</strong><small>{t("tagline")}</small></span>
       </Link>
       <div className="topbar-actions">
