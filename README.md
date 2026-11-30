@@ -31,34 +31,43 @@
 
 ---
 
+## Screenshots
+
+| Sign-in (demo accounts panel) | Speak screen with auto-filled review card |
+|:---:|:---:|
+| ![Sign-in](docs/screenshots/01-login.png) | ![Speak screen](https://github.com/user-attachments/assets/257547b9-791e-47e5-8b80-f0de3ef34d69) |
+
+| My reports (citizen) | Staff queue (supervisor) |
+|:---:|:---:|
+| ![My reports](https://github.com/user-attachments/assets/c3fa8168-8094-4aba-8a75-591a19d735bd) | ![Staff queue](https://github.com/user-attachments/assets/6119faa4-da95-42da-926b-63dbcd783bda) |
+
+---
+
 ## Workflow
 
 ```mermaid
-flowchart TD
-    subgraph Citizen["Citizen (Resident)"]
+flowchart LR
+ subgraph Citizen["Citizen (Resident)"]
         C1["Sign in / Sign up\n(EN / HI / TE)"]
         C2["Speak screen\n• Large dictation box\n• Browser SpeechRecognition\n• Wispr Flow system dictation"]
         C3["Auto-parse review card\n• Category / subcategory\n• Urgency & safety flag\n• Landmark & affected count\n• Fictional responsible office"]
         C4["Edit any field\n• Original transcript preserved\n• Never overwrites user edits"]
         C5["Use my location\nor demo ward chip\n→ ward / jurisdiction / office"]
         C6["Submit (idempotent)\n→ AWZ-YYYY-NNNNNN ref"]
-    end
-
-    subgraph Staff["Staff (same app shell)"]
+  end
+ subgraph Staff["Staff (same app shell)"]
         S1["Supervisor sees queue\nassigns field officer"]
         S2["Field officer\nacknowledges → inspects\n→ creates work plan"]
         S3["Supervisor approves\nor forwards plan"]
         S4["Field officer progresses\n→ completion photo\n→ submits for verification"]
-    end
-
-    subgraph Verification["Resident Verification"]
+  end
+ subgraph Verification["Resident Verification"]
         V1["Citizen notified\n→ Past records panel"]
         V2["Confirms fix\nor disputes with reason"]
         V3["District admin\ncloses only after\nresident verification"]
-    end
-
+  end
     C1 --> C2
-    C2 -->|"~700ms debounce"| C3
+    C2 -- ~700ms debounce --> C3
     C3 --> C4
     C4 --> C5
     C5 --> C6
@@ -68,34 +77,31 @@ flowchart TD
     S3 --> S4
     S4 --> V1
     V1 --> V2
-    V2 -->|"confirmed"| V3
-    V2 -->|"disputed"| S2
+    V2 -- confirmed --> V3
+    V2 -- disputed --> S2
 
-    classDef citizen fill:#0f766e,color:#fff,stroke:#0d9488,stroke-width:2px;
-    classDef staff fill:#1e3a8a,color:#fff,stroke:#3b82f6,stroke-width:2px;
-    classDef verify fill:#7c2d12,color:#fff,stroke:#ea580c,stroke-width:2px;
-
-    class C1,C2,C3,C4,C5,C6 citizen;
-    class S1,S2,S3,S4 staff;
-    class V1,V2,V3 verify;
+     C1:::citizen
+     C2:::citizen
+     C3:::citizen
+     C4:::citizen
+     C5:::citizen
+     C6:::citizen
+     S1:::staff
+     S2:::staff
+     S3:::staff
+     S4:::staff
+     V1:::verify
+     V2:::verify
+     V3:::verify
+    classDef citizen fill:#0f766e,color:#fff,stroke:#0d9488,stroke-width:2px
+    classDef staff fill:#1e3a8a,color:#fff,stroke:#3b82f6,stroke-width:2px
+    classDef verify fill:#7c2d12,color:#fff,stroke:#ea580c,stroke-width:2px
 ```
 
 **The loop in 30 seconds, zero typing required:**
 1. **Speak** — Hold your Wispr Flow key or tap the mic button. Your words appear in the box.
 2. **Glance** — The review card auto-fills category, subcategory, urgency, landmark, affected count, and the responsible fictional office.
 3. **Submit** — Tap once. You get a human-readable `AWZ-YYYY-NNNNNN` reference.
-
----
-
-## Screenshots
-
-| Sign-in (demo accounts panel) | Speak screen with auto-filled review card |
-|:---:|:---:|
-| ![Sign-in](docs/screenshots/01-login.png) | ![Speak screen](https://github.com/user-attachments/assets/257547b9-791e-47e5-8b80-f0de3ef34d69) |
-
-| My reports (citizen) | Staff queue (supervisor) |
-|:---:|:---:|
-| ![My reports](https://github.com/user-attachments/assets/c3fa8168-8094-4aba-8a75-591a19d735bd)) | ![Staff queue](https://github.com/user-attachments/assets/6119faa4-da95-42da-926b-63dbcd783bda) |
 
 ---
 
@@ -280,25 +286,6 @@ All tests pass (27 backend, 6 frontend). `git grep` for secrets returns only pla
 
 ---
 
-## Deployment & Data Cautions
-
-This is a **hackathon MVP**, not a production deployment. Before accepting real resident data:
-
-- Deploy behind TLS, rotate all secrets, disable demo seeding
-- Establish verified local routing/contact data, account provisioning/recovery
-- Retention/deletion policies, backups & restore drills
-- Monitoring, incident response, independent privacy/security review
-- Browser outbox is not encrypted; server evidence storage has no malware scanning or image re-encoding
-- Notifications are in-app only; login throttling is process-local, not distributed
-
----
-
 ## License & Attribution
 
 Hackathon prototype. The Devanagari "आ" brand mark is rendered via system fonts. All demo data is fictional. No government affiliation implied.
-
----
-
-<p align="center">
-  Built for the Civic Services hackathon · <a href="https://awaaz-six-beta.vercel.app">awaaz-six-beta.vercel.app</a>
-</p>
