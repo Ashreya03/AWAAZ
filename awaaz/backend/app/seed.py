@@ -132,11 +132,19 @@ def seed_demo() -> None:
             if not category:
                 category = IssueCategory(slug=slug, labels=labels)
                 db.add(category)
+                # Flush so category.id exists before children reference it.
+                db.flush()
             for subcategory in subcategories:
                 sub_slug = f"{slug}.{subcategory}"
-                if not db.execute(select(IssueCategory.id).where(IssueCategory.slug == sub_slug)).first():
+                existing = db.execute(
+                    select(IssueCategory).where(IssueCategory.slug == sub_slug)
+                ).scalar_one_or_none()
+                if not existing:
                     english, hindi, telugu = SUBCATEGORY_LABELS[subcategory]
                     db.add(IssueCategory(slug=sub_slug, parent_id=category.id, labels={"en": english, "hi": hindi, "te": telugu}))
+                elif existing.parent_id is None:
+                    # Repair catalogs seeded by earlier builds.
+                    existing.parent_id = category.id
         db.flush()
         simulated_rules = [
             ("water", "Ward 4", "Water Services"),
