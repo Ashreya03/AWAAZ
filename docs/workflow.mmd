@@ -1,0 +1,44 @@
+flowchart TD
+    subgraph Citizen["Citizen (Resident)"]
+        C1["Sign in / Sign up\n(EN / HI / TE)"]
+        C2["Speak screen\n• Large dictation box\n• Browser SpeechRecognition\n• Wispr Flow system dictation"]
+        C3["Auto-parse review card\n• Category / subcategory\n• Urgency & safety flag\n• Landmark & affected count\n• Fictional responsible office"]
+        C4["Edit any field\n• Original transcript preserved\n• Never overwrites user edits"]
+        C5["Use my location\nor demo ward chip\n→ ward / jurisdiction / office"]
+        C6["Submit (idempotent)\n→ AWZ-YYYY-NNNNNN ref"]
+    end
+
+    subgraph Staff["Staff (same app shell)"]
+        S1["Supervisor sees queue\nassigns field officer"]
+        S2["Field officer\nacknowledges → inspects\n→ creates work plan"]
+        S3["Supervisor approves\nor forwards plan"]
+        S4["Field officer progresses\n→ completion photo\n→ submits for verification"]
+    end
+
+    subgraph Verification["Resident Verification"]
+        V1["Citizen notified\n→ Past records panel"]
+        V2["Confirms fix\nor disputes with reason"]
+        V3["District admin\ncloses only after\nresident verification"]
+    end
+
+    C1 --> C2
+    C2 -->|"~700ms debounce"| C3
+    C3 --> C4
+    C4 --> C5
+    C5 --> C6
+    C6 --> S1
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> V1
+    V1 --> V2
+    V2 -->|"confirmed"| V3
+    V2 -->|"disputed"| S2
+
+    classDef citizen fill:#0f766e,color:#fff,stroke:#0d9488,stroke-width:2px;
+    classDef staff fill:#1e3a8a,color:#fff,stroke:#3b82f6,stroke-width:2px;
+    classDef verify fill:#7c2d12,color:#fff,stroke:#ea580c,stroke-width:2px;
+
+    class C1,C2,C3,C4,C5,C6 citizen;
+    class S1,S2,S3,S4 staff;
+    class V1,V2,V3 verify;
