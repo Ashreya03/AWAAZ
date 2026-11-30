@@ -1,11 +1,20 @@
 .env
+.env*
 awaaz/data/
 awaaz/.env
 awaaz/frontend/node_modules/
 awaaz/frontend/dist/
 awaaz/backend/test.db
+awaaz/frontend/tsconfig.tsbuildinfo
 __pycache__/
 .pytest_cache/
 *.py[cod]
+
+# Local agent working files and Vercel CLI build artifacts.
+agent/
+.audit/
 .vercel
-.env*
+.vercel_python_packages/
+.python-version
+pyproject.toml
+uv.lock
