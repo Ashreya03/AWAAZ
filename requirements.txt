@@ -2,8 +2,8 @@
 # awaaz/backend/requirements.txt (Vercel cannot parse a -r include here).
 fastapi==0.115.12
 uvicorn[standard]==0.34.2
-SQLAlchemy==2.0.40
-psycopg[binary]==3.2.9
+SQLAlchemy==2.1.9
+psycopg[binary]==3.3.9
 alembic==1.15.2
 pydantic-settings==2.9.1
 python-multipart==0.0.20
