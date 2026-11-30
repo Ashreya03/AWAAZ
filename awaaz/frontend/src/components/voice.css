@@ -1,0 +1,32 @@
+.speak-panel { border-top: 4px solid var(--green); padding: 22px; }
+.speak-form { display: grid; gap: 14px; }
+.speak-label { font-size: 19px; font-weight: 800; color: var(--ink); }
+.speak-box { width: 100%; min-height: 168px; padding: 16px 18px; border: 2px solid #b9d3c4; border-radius: 14px; font-size: 20px; line-height: 1.55; color: var(--ink); background: #fbfefb; outline: none; }
+.speak-box:focus { border-color: var(--green); box-shadow: 0 0 0 4px #d9ece0; }
+.speak-box::placeholder { color: #778d81; font-size: 17px; }
+.speak-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.voice-mic { min-height: 60px; min-width: 190px; font-size: 19px; border-radius: 14px; }
+.voice-submit { min-height: 58px; font-size: 19px; border-radius: 12px; }
+.voice-badges { display: flex; gap: 8px; flex-wrap: wrap; }
+.voice-badge { display: inline-flex; align-items: center; padding: 6px 11px; border-radius: 99px; background: #e9f2eb; color: #1f5c43; font-size: 13px; font-weight: 750; }
+.voice-badge-demo { background: #fff2d6; color: #6f521d; }
+.review-card { border-left: 4px solid #92b79a; }
+.review-card h2 { font-size: 21px; }
+.voice-review-row { display: grid; grid-template-columns: minmax(110px, 180px) minmax(0, 1fr); gap: 12px; align-items: center; padding: 7px 0; border-top: 1px solid #edf1ec; }
+.voice-review-row > span { color: #4f665a; font-size: 14px; font-weight: 750; }
+.voice-review-row input, .voice-review-row textarea, .voice-review-row select { width: 100%; padding: 10px 12px; border: 1px solid #cfdad1; border-radius: 8px; font-size: 16px; color: var(--ink); background: #fff; }
+.voice-office { margin-top: 14px; padding: 14px; border: 1px solid #dce6db; border-radius: 10px; background: #f7faf6; font-size: 14px; line-height: 1.55; }
+.voice-office p { margin: 5px 0 0; }
+.voice-location { display: grid; gap: 12px; padding: 14px; border: 1px solid #dce9dd; border-radius: 12px; background: #f3f8f3; }
+.demo-ward-chips { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.voice-chip-label { color: #4f665a; font-size: 14px; font-weight: 750; margin-right: 4px; }
+.voice-chip { min-height: 42px; padding: 8px 14px; border: 1px solid #b9d3c4; border-radius: 99px; background: white; color: #1f5c43; font-size: 14px; font-weight: 700; }
+.voice-chip:hover { background: #e9f4ec; }
+.manual-details { border-top: 1px solid var(--line); padding-top: 12px; }
+.manual-details summary { min-height: 44px; display: flex; align-items: center; font-size: 16px; font-weight: 700; color: var(--green); cursor: pointer; }
+.demo-accounts { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 10px; }
+.demo-accounts summary { min-height: 44px; display: flex; align-items: center; font-size: 15px; font-weight: 700; color: var(--green); cursor: pointer; }
+@media (max-width: 720px) {
+  .voice-review-row { grid-template-columns: 1fr; gap: 4px; }
+  .speak-box { font-size: 18px; min-height: 140px; }
+}

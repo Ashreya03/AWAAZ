@@ -86,23 +86,29 @@ export class ApiError extends Error {
   }
 }
 
+export type ApiOptions = RequestInit & { skipUnauthorized?: boolean };
+
 export async function api<T>(
   path: string,
   token?: string,
-  options: RequestInit = {},
+  options: ApiOptions = {},
 ): Promise<T> {
-  const headers = new Headers(options.headers);
+  const { skipUnauthorized: _skipUnauthorized, ...requestOptions } = options;
+  const headers = new Headers(requestOptions.headers);
   if (token) headers.set("Authorization", `Bearer ${token}`);
-  if (options.body && !(options.body instanceof FormData)) {
+  if (requestOptions.body && !(requestOptions.body instanceof FormData)) {
     headers.set("Content-Type", "application/json");
   }
   let response: Response;
   try {
-    response = await fetch(`/api/v1${path}`, { ...options, headers });
+    response = await fetch(`/api/v1${path}`, { ...requestOptions, headers });
   } catch {
     throw new ApiError("Network unavailable. Your submission has not reached AWAAZ.", 0);
   }
   if (!response.ok) {
+    if (response.status === 401 && typeof window !== "undefined" && !options.skipUnauthorized) {
+      window.dispatchEvent(new Event("awaaz-unauthorized"));
+    }
     const body = await response.json().catch(() => ({})) as { detail?: string };
     throw new ApiError(body.detail ?? `Request failed (${response.status}).`, response.status);
   }

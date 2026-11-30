@@ -7,7 +7,12 @@ from app.models.entities import ComplaintStatus, Role
 
 
 class RegisterIn(BaseModel):
-    username: str = Field(min_length=3, max_length=64, pattern=r"^[a-zA-Z0-9._-]+$")
+    # One identifier field: a username or an email address, both case-insensitive.
+    username: str = Field(
+        min_length=3,
+        max_length=64,
+        pattern=r"^(?:[a-zA-Z0-9._-]{3,64}|[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,64})$",
+    )
     name: str = Field(min_length=2, max_length=120)
     password: str = Field(min_length=12, max_length=256)
     preferred_language: str = Field(default="en", pattern=r"^(en|hi|te)$")

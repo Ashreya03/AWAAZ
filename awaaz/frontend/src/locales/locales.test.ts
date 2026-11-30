@@ -15,4 +15,11 @@ describe("AWAAZ interface translations", () => {
       expect(en[key as keyof typeof en]).not.toBe(te[key as keyof typeof te]);
     }
   });
+
+  it("translates the voice-first and auth strings in every language", () => {
+    for (const key of ["speakHere", "speakHint", "readBack", "reviewCard", "useMyLocation", "demoAccounts", "identifier", "myReports", "landmark"]) {
+      expect(en[key as keyof typeof en]).not.toBe(hi[key as keyof typeof hi]);
+      expect(en[key as keyof typeof en]).not.toBe(te[key as keyof typeof te]);
+    }
+  });
 });

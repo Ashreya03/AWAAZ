@@ -464,6 +464,12 @@ def login(payload: LoginIn, request: Request, db: Session = Depends(get_db)):
     return _session_data(user, create_access_token(user.id))
 
 
+@router.post("/auth/logout", status_code=204)
+def logout(_user: User = Depends(current_user)):
+    # Bearer tokens are stateless; the client discards its saved session.
+    return Response(status_code=204)
+
+
 @router.get("/auth/me", response_model=UserOut)
 def me(user: User = Depends(current_user)):
     return UserOut.model_validate(user)
@@ -789,13 +795,22 @@ def get_evidence(
     complaint = _authorized_complaint(db, user, evidence.complaint_id)
     if complaint.id != evidence.complaint_id:
         raise HTTPException(404, "Evidence not found.")
-    root = Path(settings.upload_dir).resolve()
-    path = (root / evidence.storage_key).resolve()
-    if path.parent != root or not path.is_file():
-        raise HTTPException(404, "Evidence is unavailable.")
+    if settings.upload_backend == "db":
+        from app.core.blob_store import read_stored_image
+
+        try:
+            content, content_type = read_stored_image(evidence.storage_key)
+        except LookupError as exc:
+            raise HTTPException(404, "Evidence is unavailable.") from exc
+    else:
+        root = Path(settings.upload_dir).resolve()
+        path = (root / evidence.storage_key).resolve()
+        if path.parent != root or not path.is_file():
+            raise HTTPException(404, "Evidence is unavailable.")
+        content, content_type = path.read_bytes(), evidence.content_type
     return Response(
-        path.read_bytes(),
-        media_type=evidence.content_type,
+        content,
+        media_type=content_type,
         headers={"Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff"},
     )
 
