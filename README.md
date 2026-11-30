@@ -67,7 +67,7 @@ No government integration, real officials, real phone numbers, verified authorit
 
 ## Vercel and Supabase deployment
 
-Scaffolding is in `vercel.json`, `api/index.py`, root `requirements.txt`, and `scripts/init_remote_db.sh`. Deployment is manual and requires credentials; no keys are committed. Current live URL: `<LIVE_URL>`.
+Scaffolding is in `vercel.json`, `api/index.py`, root `requirements.txt`, and `scripts/init_remote_db.sh`. Deployment is manual and requires credentials; no keys are committed. The Vercel project serves the Vite build as static files and the FastAPI app as a Python function. Git auto-deploy is not connected, so after code changes run `vercel --prod` from a machine with Vercel access. Current live URL: https://awaaz-six-beta.vercel.app.
 
 1. Create a Supabase project. Use the **transaction pooler** connection string (port 6543, `sslmode=require`) as `DATABASE_URL`.
 2. Initialise the remote database once from a local machine. This applies migrations and seeds fictional demo data; it does not run at cold start.

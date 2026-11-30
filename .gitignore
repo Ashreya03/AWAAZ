@@ -15,6 +15,5 @@ agent/
 .audit/
 .vercel
 .vercel_python_packages/
-.python-version
 pyproject.toml
 uv.lock
