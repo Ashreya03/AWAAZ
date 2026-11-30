@@ -1,7 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "installCommand": "npm --prefix awaaz/frontend ci",
-  "buildCommand": "npm --prefix awaaz/frontend run build",
+  "buildCommand": "npm --prefix awaaz/frontend ci && npm --prefix awaaz/frontend run build",
   "outputDirectory": "awaaz/frontend/dist",
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api/index?__awaaz_path=/api/$1" },
